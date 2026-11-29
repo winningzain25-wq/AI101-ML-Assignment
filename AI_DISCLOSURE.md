@@ -1,0 +1,19 @@
+# AI Use Disclosure
+
+AI tools were used for assistance during this assignment.
+
+## Scope of AI Assistance
+
+The assistance included:
+- Understanding machine learning concepts, evaluation metrics, and data-leakage prevention strategies.
+- Assistance with coding, pipeline structuring, hyperparameter grid construction, and debugging.
+- Notebook organization, figure formatting, and academic documentation/report drafting.
+- Assistance with interpreting model evaluation results and repository setup.
+
+## Task-Specific Notes
+
+- **A1 — Breast Cancer Diagnosis (`A1_Breast_Cancer/`):** An AI coding assistant (Antigravity / Gemini) assisted in authoring the notebook structure, visualization scripts, dataset documentation, and IEEE-style report layout. All code was executed end-to-end in the local Python 3.11 `.venv` environment (`A1_Breast_Cancer_Diagnosis.ipynb`), and all reported metrics, confusion matrices, figures, and conclusions were verified directly from real experimental outputs.
+
+## Verification Policy
+
+All code, model results, metrics, plots, and conclusions are verified through actual execution and review. AI-generated outputs are not treated as experimental results unless they have been independently verified.
