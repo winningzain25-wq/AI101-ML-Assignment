@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A1: Breast Cancer Diagnosis Using Classical Machine Learning</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.48in 0.46in 0.48in 0.46in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 8.85pt;
+      line-height: 1.19;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .paper-header {
+      text-align: center;
+      margin-bottom: 8pt;
+    }
+
+    .paper-title {
+      font-size: 15.8pt;
+      font-weight: bold;
+      line-height: 1.14;
+      margin: 0 0 4pt 0;
+      color: #000000;
+    }
+
+    .paper-authors {
+      font-size: 9.6pt;
+      margin: 0 0 2pt 0;
+    }
+
+    .paper-affiliation {
+      font-size: 8.5pt;
+      font-style: italic;
+      color: #333333;
+      margin: 0;
+    }
+
+    .two-col {
+      column-count: 2;
+      column-gap: 0.20in;
+      column-fill: balance;
+    }
+
+    .abstract-block {
+      margin-bottom: 5pt;
+    }
+
+    .abstract-block p {
+      margin: 0 0 3pt 0;
+      font-size: 8.5pt;
+      line-height: 1.18;
+    }
+
+    .lead-label {
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 9.4pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 6pt 0 3pt 0;
+      letter-spacing: 0.3pt;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 4pt 0;
+      text-indent: 1em;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    ul.compact {
+      margin: 2pt 0 5pt 0;
+      padding-left: 14pt;
+    }
+
+    ul.compact li {
+      margin-bottom: 2pt;
+    }
+
+    .table-wrap {
+      margin: 6pt 0 7pt 0;
+      break-inside: avoid;
+      column-span: none;
+    }
+
+    .table-caption {
+      font-size: 8pt;
+      text-align: center;
+      margin-bottom: 3pt;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    table.ieee {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.4pt;
+      line-height: 1.15;
+    }
+
+    table.ieee th,
+    table.ieee td {
+      padding: 2.2pt 2.5pt;
+      text-align: right;
+    }
+
+    table.ieee th:first-child,
+    table.ieee td:first-child {
+      text-align: left;
+    }
+
+    table.ieee thead tr {
+      border-top: 1.1pt solid #000000;
+      border-bottom: 0.7pt solid #000000;
+      font-weight: bold;
+    }
+
+    table.ieee tbody tr:last-child {
+      border-bottom: 1.1pt solid #000000;
+    }
+
+    table.ieee tr.highlight {
+      font-weight: bold;
+      background-color: #f4f7fb;
+    }
+
+    .fig-wrap {
+      margin: 4pt 0 5pt 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .fig-wrap img {
+      width: 96%;
+      height: auto;
+      display: block;
+      margin: 0 auto 2pt auto;
+    }
+
+    .fig-caption {
+      font-size: 7.7pt;
+      line-height: 1.13;
+      text-align: left;
+    }
+
+    .refs {
+      font-size: 7.6pt;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .refs p {
+      text-indent: -1.4em;
+      padding-left: 1.4em;
+      margin-bottom: 2pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper-header">
+    <div class="paper-title">Leakage-Free Classical Machine Learning Pipelines for Breast Mass Classification on the Wisconsin Diagnostic Dataset</div>
+    <div class="paper-authors">AI-101 Machine Learning Assignment — Task A1: Breast Cancer Diagnosis</div>
+    <div class="paper-affiliation">Department of Artificial Intelligence &amp; Data Science &bull; Reproducible Research Study (Python 3.11 / Scikit-Learn 1.9.1)</div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="abstract-block">
+      <p><span class="lead-label">Abstract—</span>Quantitative analysis of digitized fine-needle aspirate (FNA) cell nuclei enables reproducible benchmarking of binary classification algorithms for breast mass malignancy detection. This study implements and evaluates a strictly leakage-free classical machine learning workflow on the Wisconsin Diagnostic Breast Cancer (WDBC) dataset (<i>n</i> = 569, 30 continuous features). Following data integrity verification and exploratory correlation analysis, we compare a majority-class baseline against five standardized or ensemble classifiers—Logistic Regression, Support Vector Machine (SVM), <i>K</i>-Nearest Neighbors (KNN), Random Forest, and Gradient Boosting—using stratified 80/20 splitting, in-pipeline feature scaling, and 5-fold stratified cross-validation with grid search. On the held-out test set (<i>n</i> = 114; 72 benign, 42 malignant), the tuned RBF SVM (<i>C</i> = 5.0, &gamma; = 0.01) achieves 98.25% accuracy, 100.00% precision, 95.24% recall, 97.56% F1-score, and 0.9974 ROC-AUC (2 false negatives, 0 false positives), closely followed by L1-regularized Logistic Regression (97.37% accuracy, 95.24% recall, 0.9964 ROC-AUC). We examine the asymmetric cost of false negatives in diagnostic screening and highlight strict non-clinical study boundaries.</p>
+      <p><span class="lead-label">Index Terms—</span>Breast cancer diagnosis, WDBC, Support Vector Machine, Logistic Regression, cross-validation, recall, data leakage.</p>
+    </div>
+
+    <h2>I. Introduction</h2>
+    <p>Breast cancer remains one of the most prevalent malignancies worldwide, making accurate differentiation between benign and malignant lesions a foundational benchmark problem in applied machine learning [1]. Digitized fine-needle aspirate (FNA) cytology transforms visual nuclear morphology into structured tabular descriptors—captureable via classical linear, kernel, distance, and tree-ensemble algorithms—before resorting to high-parameter deep neural models.</p>
+    <p>However, benchmark medical classification studies frequently suffer from subtle methodological flaws, including preprocessing data leakage across train-test boundaries, optimistic reliance on overall accuracy under class imbalance, and omission of false-negative error analysis. The objective of this work is to build an end-to-end, deterministic, leakage-free pipeline for Task A1 of the AI-101 curriculum, evaluating five classical model families against a majority-class baseline and analyzing diagnostic error trade-offs. All models are strictly research prototypes and are not suitable for clinical diagnosis.</p>
+
+    <h2>II. Dataset</h2>
+    <p>Experiments use the Breast Cancer Wisconsin (Diagnostic) (WDBC) dataset obtained programmatically from the UCI Machine Learning Repository (ID 17, DOI: <code>10.24432/C5DW2B</code>) [1], [2] and verified to <code>0.0</code> maximum absolute feature difference against <code>scikit-learn</code>'s reference distribution [3]. The dataset contains <i>n</i> = 569 FNA specimens with 30 real-valued continuous features derived from ten nuclear attributes (<i>radius</i>, <i>texture</i>, <i>perimeter</i>, <i>area</i>, <i>smoothness</i>, <i>compactness</i>, <i>concavity</i>, <i>concave points</i>, <i>symmetry</i>, and <i>fractal dimension</i>), summarized per image by mean, standard error (SE), and worst (mean of three largest nuclei).</p>
+    <p>Data validation confirmed zero missing values, zero infinite entries, zero duplicate feature rows, and zero duplicate patient identifiers. The <code>ID</code> column was excluded prior to modeling. Diagnostic labels were encoded with <b>Malignant = 1</b> (212 samples, 37.26%) as the positive target class and <b>Benign = 0</b> (357 samples, 62.74%) as the negative class so that Recall directly measures malignant detection sensitivity. Exploratory Mann–Whitney <i>U</i> tests (<i>p</i> &lt; 10<sup>&minus;4</sup>) and Pearson correlations revealed strong separation along extreme nuclear geometry features, led by <code>concave_points_worst</code> (<i>r</i> = 0.7936, Cohen's <i>d</i> = 2.6045), <code>perimeter_worst</code> (<i>r</i> = 0.7829), <code>concave_points_mean</code> (<i>r</i> = 0.7766), and <code>radius_worst</code> (<i>r</i> = 0.7765), alongside strong size multicollinearity (<i>r</i> &ge; 0.99 among mean radius, perimeter, and area).</p>
+
+    <h2>III. Methodology</h2>
+    <p>To eliminate data leakage, the dataset was partitioned once via stratified sampling (80% training, <i>n</i> = 455: 285 benign, 170 malignant; 20% held-out test, <i>n</i> = 114: 72 benign, 42 malignant) with fixed seed <code>RANDOM_STATE = 42</code>. Feature scales span three orders of magnitude (e.g., <code>area_worst</code> up to 4254 vs. <code>fractal_dimension_se</code> ~10<sup>&minus;3</sup>). Accordingly, <code>StandardScaler</code> was encapsulated inside <code>sklearn.pipeline.Pipeline</code> objects for scale-sensitive classifiers (Logistic Regression, SVM, KNN), ensuring mean and variance parameters are estimated exclusively within training folds. Tree ensembles (Random Forest, Gradient Boosting) operated directly on unscaled features.</p>
+    <p>Model selection and tuning used 5-fold Stratified Cross-Validation (<code>StratifiedKFold</code>, <code>shuffle=True</code>, <code>random_state=42</code>) on the training partition. A majority-class <code>DummyClassifier</code> served as a sanity baseline. Five candidate classifiers were tuned via <code>GridSearchCV</code> refitting on ROC-AUC while tracking CV Recall, F1, and Accuracy.</p>
+
+    <h2>IV. Experimental Setup</h2>
+    <p>All experiments executed in Python 3.11.9 (<code>scikit-learn</code> 1.9.1, <code>numpy</code> 2.4.6, <code>pandas</code> 3.1.1). Tuned hyperparameter spaces and optimal CV configurations were: (1) <b>Logistic Regression</b> (<code>liblinear</code>, <i>C</i> &isin; {0.05..10}, <code>l1_ratio</code> &isin; {0, 1}; best: <i>C</i> = 1.0, <code>l1_ratio</code> = 1.0); (2) <b>SVM</b> (linear &amp; RBF kernels; best: RBF, <i>C</i> = 5.0, &gamma; = 0.01); (3) <b>KNN</b> (<i>k</i> &isin; {3..11}, uniform/distance, Euclidean/Manhattan; best: <i>k</i> = 11, distance, Euclidean); (4) <b>Random Forest</b> (100/200 trees, depth {None, 5, 10}; best: 100 trees, max_depth = 10, <code>sqrt</code>); and (5) <b>Gradient Boosting</b> (100/150 estimators, learning rate {0.05, 0.1}, depth {2, 3}; best: 150 estimators, lr = 0.1, depth = 2). Models were evaluated once on the untouched test set using Accuracy, Precision, Recall, F1-score, Specificity, ROC-AUC, and confusion matrix counts (TP, TN, FP, FN).</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table I. 5-Fold Stratified Cross-Validation Results on Training Set (n = 455, Mean &plusmn; SD)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Model (Default)</th>
+            <th>Accuracy</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Logistic Regression</td><td>0.9736 &plusmn; .015</td><td>0.9529 &plusmn; .040</td><td>0.9640 &plusmn; .021</td><td>0.9958 &plusmn; .005</td></tr>
+          <tr><td>SVM (RBF)</td><td>0.9714 &plusmn; .005</td><td>0.9471 &plusmn; .034</td><td>0.9610 &plusmn; .008</td><td>0.9949 &plusmn; .005</td></tr>
+          <tr><td>Gradient Boosting</td><td>0.9670 &plusmn; .014</td><td>0.9471 &plusmn; .034</td><td>0.9553 &plusmn; .020</td><td>0.9908 &plusmn; .005</td></tr>
+          <tr><td>Random Forest</td><td>0.9626 &plusmn; .015</td><td>0.9353 &plusmn; .039</td><td>0.9489 &plusmn; .021</td><td>0.9889 &plusmn; .007</td></tr>
+          <tr><td>K-Nearest Neighbors</td><td>0.9648 &plusmn; .019</td><td>0.9176 &plusmn; .034</td><td>0.9510 &plusmn; .026</td><td>0.9871 &plusmn; .014</td></tr>
+          <tr><td>Baseline (Dummy)</td><td>0.6264 &plusmn; .000</td><td>0.0000 &plusmn; .000</td><td>0.0000 &plusmn; .000</td><td>0.5000 &plusmn; .000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>V. Results</h2>
+    <p>Table I summarizes 5-fold CV results for untuned pipelines, where Logistic Regression (0.9958 ROC-AUC) and RBF SVM (0.9949 ROC-AUC) led with low cross-fold variance. Following <code>GridSearchCV</code>, tuned CV ROC-AUC reached 0.9959 for Logistic Regression and 0.9957 for SVM (both achieving 0.9471 CV Recall and 0.9736 CV Accuracy).</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table II. Held-Out Test Set Performance of Tuned Models (n = 114: 72 Benign, 42 Malignant)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Model (Tuned)</th>
+            <th>Acc.</th>
+            <th>Prec.</th>
+            <th>Recall</th>
+            <th>F1</th>
+            <th>AUC</th>
+            <th>FP / FN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>SVM (RBF)</td><td>0.9825</td><td>1.0000</td><td>0.9524</td><td>0.9756</td><td>0.9974</td><td>0 / 2</td></tr>
+          <tr><td>Logistic Reg.</td><td>0.9737</td><td>0.9756</td><td>0.9524</td><td>0.9639</td><td>0.9964</td><td>1 / 2</td></tr>
+          <tr><td>Random Forest</td><td>0.9737</td><td>1.0000</td><td>0.9286</td><td>0.9630</td><td>0.9929</td><td>0 / 3</td></tr>
+          <tr><td>Gradient Boost.</td><td>0.9649</td><td>1.0000</td><td>0.9048</td><td>0.9500</td><td>0.9917</td><td>0 / 4</td></tr>
+          <tr><td>KNN (<i>k</i>=11)</td><td>0.9474</td><td>0.9737</td><td>0.8810</td><td>0.9250</td><td>0.9823</td><td>1 / 5</td></tr>
+          <tr><td>Baseline (Dummy)</td><td>0.6316</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.5000</td><td>0 / 42</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>On the held-out test set (Table II and Fig. 1), the tuned RBF SVM outperformed all competitors, attaining 98.25% Accuracy (112/114), 100.00% Precision and Specificity, 95.24% Recall (40/42 malignant cases), 97.56% F1-score, and 0.9974 ROC-AUC (Average Precision = 0.9962). As shown in Fig. 2, SVM committed 0 False Positives and only 2 False Negatives. L1 Logistic Regression matched SVM's Recall (95.24%, 2 False Negatives) with 1 False Positive (0.9964 ROC-AUC), whereas tree ensembles yielded 3–4 False Negatives and KNN yielded 5.</p>
+
+    <div class="fig-wrap">
+      <img src="../figures/06_roc_and_pr_curves.png" alt="ROC and Precision-Recall Curves" />
+      <div class="fig-caption"><b>Fig. 1.</b> Held-out test ROC curves (left) and Precision–Recall curves (right) comparing all five tuned classifiers against the majority-class baseline (<i>n</i> = 114).</div>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="../figures/07_confusion_matrix_final.png" alt="Confusion Matrix for Tuned SVM" />
+      <div class="fig-caption"><b>Fig. 2.</b> Held-out test confusion matrix for the selected Tuned RBF SVM classifier showing raw counts (left: TN=72, FP=0, FN=2, TP=40) and row-normalized class rates (right: 100.0% specificity, 95.2% sensitivity).</div>
+    </div>
+
+    <h2>VI. Discussion</h2>
+    <p>Linear and smooth-margin models (Logistic Regression and RBF SVM with small &gamma; = 0.01) consistently surpassed axis-aligned tree ensembles and instance-based KNN. This aligns with WDBC geometry: malignant and benign nuclei separate along smooth oblique combinations of correlated size and concavity descriptors, whereas orthogonal tree splits require stair-step approximations and KNN suffers from distance concentration across 30 correlated dimensions.</p>
+    <p>In diagnostic screening contexts, <b>Recall (Sensitivity)</b> and <b>False Negative minimization</b> carry disproportionate importance compared to Accuracy. Whereas a False Positive triggers confirmatory follow-up testing, a False Negative risks delayed intervention for an undetected malignancy. The dummy baseline illustrates this pitfall starkly: 63.16% accuracy masks complete failure on malignant cases (42 False Negatives). Notably, the tuned SVM's 0.9974 ROC-AUC indicates strong probability ranking, meaning the 2 remaining False Negatives could be traded against a small number of False Positives by lowering the operating probability threshold below 0.50 if maximum sensitivity were desired. Permutation importance on the test set identified <code>texture_worst</code>, <code>smoothness_worst</code>, <code>radius_worst</code>, and <code>perimeter_worst</code> among top contributors, though redundant size correlations (<i>r</i> &ge; 0.99) distribute single-feature permutation drops across related variables.</p>
+
+    <h2>VII. Limitations</h2>
+    <p>Several constraints bound interpretation: (1) <b>Sample Size and Provenance:</b> WDBC comprises 569 cases from a single Wisconsin clinical center (1993) [1], limiting external validity across modern scanners and diverse populations; (2) <b>Handcrafted Features Only:</b> models exclude raw cytology images, clinical history, and tumor staging/subtypes; (3) <b>Class Imbalance:</b> the 62.74%/37.26% split and binary abstraction omit borderline or multi-grade lesions; and (4) <b>Non-Clinical Scope:</b> lacking multi-center prospective validation and calibration, these models are strictly academic benchmarks and are unsuitable for clinical diagnosis.</p>
+
+    <h2>VIII. Conclusion</h2>
+    <p>We presented a reproducible, leakage-free classical machine learning benchmark for WDBC breast mass classification. Incorporating <code>StandardScaler</code> within <code>Pipeline</code> workflows, stratified 5-fold cross-validation, and systematic hyperparameter tuning eliminated evaluation leakage and yielded strong discrimination across all five tested classifiers. The tuned RBF SVM achieved 98.25% test accuracy, 95.24% malignant recall, 100.00% specificity, and 0.9974 ROC-AUC (TN=72, FP=0, FN=2, TP=40), demonstrating the effectiveness of regularized margin classifiers on correlated nuclear morphology data within an academic evaluation framework.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <p>[1] W. N. Street, W. H. Wolberg, and O. L. Mangasarian, "Nuclear feature extraction for breast tumor diagnosis," <i>Electronic Imaging</i>, vol. 1905, pp. 861–870, 1993, doi: 10.1117/12.148698.</p>
+      <p>[2] W. Wolberg, O. Mangasarian, N. Street, and W. Street, "Breast Cancer Wisconsin (Diagnostic)," UCI Machine Learning Repository, 1993, doi: 10.24432/C5DW2B.</p>
+      <p>[3] F. Pedregosa <i>et al.</i>, "Scikit-learn: Machine learning in Python," <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825–2830, 2011.</p>
+      <p>[4] C. Cortes and V. Vapnik, "Support-vector networks," <i>Mach. Learn.</i>, vol. 20, no. 3, pp. 273–297, 1995.</p>
+      <p>[5] L. Breiman, "Random forests," <i>Mach. Learn.</i>, vol. 45, no. 1, pp. 5–32, 2001.</p>
+    </div>
+
+  </div>
+</body>
+</html>
