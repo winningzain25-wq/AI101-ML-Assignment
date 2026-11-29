@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A3: Multiclass Dry Bean Classification Using Leakage-Free Classical Machine Learning</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.44in 0.44in 0.44in 0.44in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 8.55pt;
+      line-height: 1.15;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .paper-header {
+      text-align: center;
+      margin-bottom: 6.5pt;
+    }
+
+    .paper-title {
+      font-size: 14.8pt;
+      font-weight: bold;
+      line-height: 1.12;
+      margin: 0 0 3pt 0;
+      color: #000000;
+    }
+
+    .paper-authors {
+      font-size: 9.3pt;
+      margin: 0 0 2pt 0;
+    }
+
+    .paper-affiliation {
+      font-size: 8.2pt;
+      font-style: italic;
+      color: #333333;
+      margin: 0;
+    }
+
+    .two-col {
+      column-count: 2;
+      column-gap: 0.20in;
+      column-fill: balance;
+    }
+
+    .abstract-block {
+      margin-bottom: 4.5pt;
+    }
+
+    .abstract-block p {
+      margin: 0 0 2.5pt 0;
+      font-size: 8.25pt;
+      line-height: 1.14;
+    }
+
+    .lead-label {
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 9.1pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 5pt 0 2.5pt 0;
+      letter-spacing: 0.3pt;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 3.2pt 0;
+      text-indent: 1em;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 7.6pt;
+    }
+
+    .table-wrap {
+      margin: 4.5pt 0 5.5pt 0;
+      break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 7.7pt;
+      text-align: center;
+      margin-bottom: 2.5pt;
+      line-height: 1.12;
+      text-transform: uppercase;
+    }
+
+    table.ieee {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.05pt;
+      line-height: 1.12;
+    }
+
+    table.ieee th,
+    table.ieee td {
+      padding: 1.9pt 2.0pt;
+      text-align: right;
+    }
+
+    table.ieee th:first-child,
+    table.ieee td:first-child {
+      text-align: left;
+    }
+
+    table.ieee thead tr {
+      border-top: 1.1pt solid #000000;
+      border-bottom: 0.7pt solid #000000;
+      font-weight: bold;
+    }
+
+    table.ieee tbody tr:last-child {
+      border-bottom: 1.1pt solid #000000;
+    }
+
+    table.ieee tr.highlight {
+      font-weight: bold;
+      background-color: #f3f6fa;
+    }
+
+    .fig-wrap {
+      margin: 4pt 0 4.5pt 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .fig-wrap img {
+      width: 98%;
+      height: auto;
+      display: block;
+      margin: 0 auto 2pt auto;
+    }
+
+    .fig-caption {
+      font-size: 7.45pt;
+      line-height: 1.11;
+      text-align: left;
+    }
+
+    .refs {
+      font-size: 7.35pt;
+      line-height: 1.12;
+      text-align: left;
+    }
+
+    .refs p {
+      text-indent: -1.4em;
+      padding-left: 1.4em;
+      margin-bottom: 1.8pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper-header">
+    <div class="paper-title">Leakage-Free Multiclass Dry Bean Variety Classification via Morphological Feature Pipelines</div>
+    <div class="paper-authors">AI-101 Machine Learning Assignment — Task A3: Dry Bean Classification</div>
+    <div class="paper-affiliation">Department of Artificial Intelligence &amp; Data Science &bull; Reproducible Research Study (Python 3.11 / Scikit-Learn 1.9.1)</div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="abstract-block">
+      <p><span class="lead-label">Abstract—</span>Automated optical sorting of dry bean cultivars requires accurate multiclass discrimination across overlapping morphological regimes and substantial class imbalance. This study establishes a strictly leakage-free classification workflow on the UCI Dry Bean Dataset (13,611 raw observations; <i>n</i> = 13,543 after removing 68 exact duplicate <code>HOROZ</code> records). Using an 80/20 stratified split (10,834 train, 2,709 test) and 5-fold stratified cross-validation prioritizing Macro F1, we compare a majority baseline against Logistic Regression, <i>K</i>-Nearest Neighbors (KNN), RBF Support Vector Machine (SVM), Random Forest, and Histogram Gradient Boosting inside <code>Pipeline</code> workflows. Stabilizing skewed dimensional features via in-pipeline Yeo–Johnson <code>PowerTransformer</code> boosted linear and distance models (Logistic Regression Macro F1: 0.9330 on test). On the untouched held-out test set, the tuned RBF SVM (<i>C</i> = 15.0, &gamma; = 0.05) achieved the highest <b>Macro F1 of 0.9346</b>, <b>92.36% Accuracy</b>, <b>0.9355 Macro Precision</b>, <b>0.9339 Macro Recall</b>, and <b>0.9945 OvR Macro ROC-AUC</b>—classifying <code>BOMBAY</code> at 100.0% F1 while tracing 45.4% of remaining errors to morphological overlap between <code>SIRA</code> and <code>DERMASON</code>.</p>
+      <p><span class="lead-label">Index Terms—</span>Dry bean classification, multiclass SVM, Macro F1, data leakage, PowerTransformer, One-vs-Rest ROC-AUC.</p>
+    </div>
+
+    <h2>I. Introduction</h2>
+    <p>Consistent varietal grading of dry beans (<i>Phaseolus vulgaris</i> L.) directly affects cooking uniformity and market valuation, yet manual inspection is slow and subjective [1]. Computer-vision seed imaging enables high-throughput classification from geometric dimensions and derived shape factors. However, imbalanced cultivar distributions (6.79:1 majority-to-minority ratio) and subtle boundary overlap among medium-sized cultivars render raw overall accuracy an incomplete evaluation metric.</p>
+    <p>Furthermore, standard benchmarks frequently overlook exact duplicate records or apply global feature scaling before train–test partitioning. This study presents an end-to-end, deterministic pipeline for AI-101 Task A3 emphasizing duplicate remediation, in-pipeline preprocessing, Macro F1-guided model selection, and detailed class-level error diagnosis.</p>
+
+    <h2>II. Dataset and Preprocessing</h2>
+    <p>Data were retrieved programmatically via <code>ucimlrepo</code> (ID 602) from the UCI Dry Bean Dataset [1], [2]. The raw table comprises 13,611 seed records across 16 numerical morphological features (12 dimensional/geometric descriptors including <code>Area</code>, <code>Perimeter</code>, <code>MajorAxisLength</code>, <code>MinorAxisLength</code>, <code>AspectRatio</code>, <code>Eccentricity</code>, <code>ConvexArea</code>, <code>EquivDiameter</code>, <code>Extent</code>, <code>Solidity</code>, <code>Roundness</code>, and <code>Compactness</code>, plus <code>ShapeFactor1</code>–<code>ShapeFactor4</code>) and 7 cultivar classes.</p>
+    <p>Data auditing verified zero missing, infinite, or negative entries, but uncovered <b>68 exact duplicate rows</b>—all belonging to <code>HOROZ</code>. Removing these 68 duplicates prior to splitting prevented train–test memorization leakage and yielded <i>n</i> = 13,543 unique records: <code>DERMASON</code> (3,546; 26.18%), <code>SIRA</code> (2,636; 19.46%), <code>SEKER</code> (2,027; 14.97%), <code>HOROZ</code> (1,860; 13.73%), <code>CALI</code> (1,630; 12.04%), <code>BARBUNYA</code> (1,322; 9.76%), and <code>BOMBAY</code> (522; 3.85%). Genuine biological size extremes (<code>BOMBAY</code> mean <code>Area</code> = 173,485 vs. <code>DERMASON</code> = 32,119 px) were preserved rather than clipped.</p>
+
+    <h2>III. Exploratory Data Analysis</h2>
+    <p>Feature distributions exhibit pronounced skewness across size and regularity descriptors (<code>Area</code> +2.95, <code>ConvexArea</code> +2.94, <code>MinorAxisLength</code> +2.23, <code>Solidity</code> &minus;2.55, <code>ShapeFactor4</code> &minus;2.76) and strong multicollinearity among dimensional variables (<code>Area</code>–<code>ConvexArea</code> <i>r</i> = 0.9999, <code>Compactness</code>–<code>ShapeFactor3</code> <i>r</i> = 0.9987, <code>Perimeter</code>–<code>EquivDiameter</code> <i>r</i> = 0.9915). Training-only PCA showed that PC1 and PC2 capture 81.90% of standardized variance (95.04% across PC1–PC4), isolating <code>BOMBAY</code> and <code>SEKER</code> cleanly while revealing adjacency between <code>DERMASON</code>–<code>SIRA</code> and <code>BARBUNYA</code>–<code>CALI</code>.</p>
+
+    <h2>IV. Methodology, Models, and Tuning</h2>
+    <p>Deduplicated samples were split once via stratified sampling (80/20, <code>RANDOM_STATE = 42</code>) into <b>10,834 training</b> and <b>2,709 held-out test</b> observations. All preprocessing and hyperparameter searches ran strictly on training data via 5-fold <code>StratifiedKFold</code> (<code>shuffle=True</code>, <code>random_state=42</code>) optimizing <code>f1_macro</code>. Scale-sensitive models encapsulated <code>StandardScaler</code> (and Yeo–Johnson <code>PowerTransformer</code> where selected by CV) inside <code>sklearn.pipeline.Pipeline</code> [3], while tree ensembles used unscaled inputs.</p>
+    <p>Six families were benchmarked in Python 3.11.9 (<code>scikit-learn</code> 1.9.1, <code>N_JOBS = 1</code>): (1) <b>Dummy</b> (<code>most_frequent</code>); (2) <b>Logistic Regression</b> (<code>GridSearchCV</code>, 6 configs; best: <code>PowerTransformer</code> + <code>StandardScaler</code>, <i>C</i> = 20.0); (3) <b>KNN</b> (<code>GridSearchCV</code>, 16 configs; best: <code>PowerTransformer</code>, <i>k</i> = 9, <code>distance</code> weights); (4) <b>SVM (RBF)</b> [4] (<code>GridSearchCV</code>, 6 configs; best: <i>C</i> = 15.0, &gamma; = 0.05, refit with <code>probability=True</code> for OvR ROC-AUC); (5) <b>Random Forest</b> [5] (150 trees); and (6) <b>Gradient Boosting</b> (<code>HistGradientBoostingClassifier</code>, <code>RandomizedSearchCV</code>, 5 configs; best: <code>lr</code> = 0.05, <code>max_iter</code> = 150, <code>max_leaf_nodes</code> = 63, <code>min_samples_leaf</code> = 35, <code>l2</code> = 1.0).</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table I. 5-Fold Stratified CV &amp; Held-Out Test Performance (n = 2,709)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>CV Macro F1</th>
+            <th>Test Acc.</th>
+            <th>Macro F1</th>
+            <th>Wtd. F1</th>
+            <th>OvR AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>SVM (RBF, Tuned)</td><td>0.9445 &plusmn; .004</td><td>0.9236</td><td>0.9346</td><td>0.9236</td><td>0.9945</td></tr>
+          <tr><td>Logistic Reg. (Tuned)</td><td>0.9392 &plusmn; .003</td><td>0.9225</td><td>0.9330</td><td>0.9226</td><td>0.9946</td></tr>
+          <tr><td>Gradient Boost. (Tuned)</td><td>0.9406 &plusmn; .005</td><td>0.9184</td><td>0.9305</td><td>0.9184</td><td>0.9949</td></tr>
+          <tr><td>Random Forest</td><td>0.9339 &plusmn; .006</td><td>0.9181</td><td>0.9297</td><td>0.9180</td><td>0.9929</td></tr>
+          <tr><td>KNN (Tuned)</td><td>0.9391 &plusmn; .004</td><td>0.9155</td><td>0.9273</td><td>0.9156</td><td>0.9876</td></tr>
+          <tr><td>Dummy (Baseline)</td><td>0.0593 &plusmn; .000</td><td>0.2617</td><td>0.0593</td><td>0.1086</td><td>0.5000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table II. Per-Class Test Report for Tuned RBF SVM (n = 2,709)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Bean Class</th>
+            <th>Support</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>BARBUNYA</td><td>265</td><td>0.9269</td><td>0.9094</td><td>0.9181</td></tr>
+          <tr class="highlight"><td>BOMBAY</td><td>104</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr>
+          <tr><td>CALI</td><td>326</td><td>0.9217</td><td>0.9387</td><td>0.9301</td></tr>
+          <tr><td>DERMASON</td><td>709</td><td>0.9148</td><td>0.9238</td><td>0.9193</td></tr>
+          <tr><td>HOROZ</td><td>372</td><td>0.9669</td><td>0.9409</td><td>0.9537</td></tr>
+          <tr><td>SEKER</td><td>406</td><td>0.9440</td><td>0.9557</td><td>0.9498</td></tr>
+          <tr><td>SIRA</td><td>527</td><td>0.8740</td><td>0.8691</td><td>0.8716</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="figures/07_confusion_matrix_final.png" alt="Confusion Matrix for Tuned RBF SVM" />
+      <div class="fig-caption"><b>Fig. 1.</b> Held-out test confusion matrix for Tuned RBF SVM showing raw counts (left) and row-normalized recall percentages (right, <i>n</i> = 2,709).</div>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="figures/10_feature_importance_interpretation.png" alt="Feature Interpretation" />
+      <div class="fig-caption"><b>Fig. 2.</b> Held-out test permutation importance (Macro F1 drop) for Tuned RBF SVM (left) alongside Random Forest Gini split importance (right).</div>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="figures/08_multiclass_roc_curves.png" style="width: 86%;" alt="Multiclass One-vs-Rest ROC Curves" />
+      <div class="fig-caption"><b>Fig. 3.</b> One-vs-Rest (OvR) multiclass ROC curves for Tuned RBF SVM on the held-out test set (<i>n</i> = 2,709), yielding Macro AUC = 0.9945 and Micro AUC = 0.9956.</div>
+    </div>
+
+    <h2>V. Results and Discussion</h2>
+    <p>As summarized in Table I, <b>SVM (RBF, Tuned)</b> led both 5-fold CV (Macro F1 = 0.9445 &plusmn; 0.0041, Accuracy = 0.9335) and held-out testing (<b>Macro F1 = 0.9346</b>, <b>Accuracy = 0.9236</b>, Macro Precision = 0.9355, Macro Recall = 0.9339, OvR Macro ROC-AUC = 0.9945; Fig. 3). Notably, incorporating Yeo–Johnson <code>PowerTransformer</code> lifted Logistic Regression to second place on test (0.9330 Macro F1), outperforming untuned Random Forest (0.9297) and Gradient Boosting (0.9305) while fitting in 2.37 s vs. 8.65 s for SVM.</p>
+    <p>Class-level analysis (Table II, Fig. 1) shows <code>BOMBAY</code> achieved perfect 1.0000 F1 (104/104, OvR AUC = 1.0000), while <code>HOROZ</code> (0.9537) and <code>SEKER</code> (0.9498) separated cleanly via elongation and circularity. Conversely, <code>SIRA</code> was hardest to classify (F1 = 0.8716, OvR AUC = 0.9859): 51 <code>SIRA</code> seeds were predicted as <code>DERMASON</code> and 43 <code>DERMASON</code> as <code>SIRA</code>, accounting for <b>94 of 207 total test errors (45.4%)</b>, followed by <code>BARBUNYA</code>&ndash;<code>CALI</code> overlap (26 errors). Test permutation importance (Fig. 2) highlights <code>Roundness</code> (0.1045 Macro F1 drop), <code>ShapeFactor4</code> (0.0968), and <code>ShapeFactor1</code> (0.0429) as key boundary drivers.</p>
+
+    <h2>VI. Limitations and Conclusion</h2>
+    <p><b>Limitations:</b> (1) Features capture only 2D top-down silhouettes, omitting 3D seed thickness, mass, and coat color that could disambiguate <code>SIRA</code> from <code>DERMASON</code>; (2) pixel-scale measurements reflect Koklu &amp; Ozkan's optical chamber [1] and require calibration across new cameras; and (3) collinearity (<i>r</i> &ge; 0.99) splits permutation attribution across redundant size descriptors. <b>Conclusion:</b> Removing 68 duplicate <code>HOROZ</code> rows, applying in-pipeline scaling/power transforms, and tuning an RBF SVM achieved 0.9346 Macro F1 and 0.9945 OvR Macro ROC-AUC on 2,709 unseen beans, confirming smooth kernel boundaries as highly effective for morphological seed grading.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <p>[1] M. Koklu and I. A. Ozkan, "Multiclass classification of dry beans using computer vision and machine learning techniques," <i>Comput. Electron. Agric.</i>, vol. 174, p. 105507, 2020, doi: 10.1016/j.compag.2020.105507.</p>
+      <p>[2] M. Koklu and I. A. Ozkan, "Dry Bean," UCI Machine Learning Repository, ID 602. [Online]. Available: https://archive.ics.uci.edu/dataset/602/dry+bean+dataset</p>
+      <p>[3] F. Pedregosa <i>et al.</i>, "Scikit-learn: Machine learning in Python," <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825–2830, 2011.</p>
+      <p>[4] C. Cortes and V. Vapnik, "Support-vector networks," <i>Mach. Learn.</i>, vol. 20, no. 3, pp. 273–297, 1995.</p>
+      <p>[5] L. Breiman, "Random forests," <i>Mach. Learn.</i>, vol. 45, no. 1, pp. 5–32, 2001.</p>
+    </div>
+
+  </div>
+</body>
+</html>
