@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>C2: Extreme News Summarisation on XSum Using Extractive Baselines and Flan-T5-Small</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.42in 0.42in 0.42in 0.42in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 8.45pt;
+      line-height: 1.14;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .paper-header {
+      text-align: center;
+      margin-bottom: 5.5pt;
+    }
+
+    .paper-title {
+      font-size: 14.4pt;
+      font-weight: bold;
+      line-height: 1.12;
+      margin: 0 0 2.5pt 0;
+      color: #000000;
+    }
+
+    .paper-authors {
+      font-size: 9.1pt;
+      margin: 0 0 1.8pt 0;
+    }
+
+    .paper-affiliation {
+      font-size: 8.0pt;
+      font-style: italic;
+      color: #333333;
+      margin: 0;
+    }
+
+    .two-col {
+      column-count: 2;
+      column-gap: 0.19in;
+      column-fill: balance;
+    }
+
+    .abstract-block {
+      margin-bottom: 4pt;
+    }
+
+    .abstract-block p {
+      margin: 0 0 2.2pt 0;
+      font-size: 8.15pt;
+      line-height: 1.13;
+    }
+
+    .lead-label {
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 8.95pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 4.5pt 0 2.2pt 0;
+      letter-spacing: 0.3pt;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 3.0pt 0;
+      text-indent: 1em;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 7.45pt;
+    }
+
+    .table-wrap {
+      margin: 4pt 0 5pt 0;
+      break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 7.5pt;
+      text-align: center;
+      margin-bottom: 2.2pt;
+      line-height: 1.11;
+      text-transform: uppercase;
+    }
+
+    table.ieee {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.9pt;
+      line-height: 1.12;
+    }
+
+    table.ieee th,
+    table.ieee td {
+      padding: 1.8pt 1.8pt;
+      text-align: right;
+    }
+
+    table.ieee th:first-child,
+    table.ieee td:first-child {
+      text-align: left;
+    }
+
+    table.ieee thead tr {
+      border-top: 1.1pt solid #000000;
+      border-bottom: 0.7pt solid #000000;
+      font-weight: bold;
+    }
+
+    table.ieee tbody tr:last-child {
+      border-bottom: 1.1pt solid #000000;
+    }
+
+    table.ieee tr.highlight {
+      font-weight: bold;
+      background-color: #f3f6fa;
+    }
+
+    .fig-wrap {
+      margin: 3.5pt 0 4pt 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .fig-wrap img {
+      width: 97%;
+      height: auto;
+      display: block;
+      margin: 0 auto 2pt auto;
+    }
+
+    .fig-caption {
+      font-size: 7.35pt;
+      line-height: 1.10;
+      text-align: left;
+    }
+
+    .quote-box {
+      border-left: 1.8pt solid #2B5B84;
+      background: #f7f9fc;
+      padding: 3pt 5pt;
+      margin: 3.5pt 0 4pt 0;
+      font-size: 7.45pt;
+      line-height: 1.14;
+      text-align: left;
+      break-inside: avoid;
+    }
+
+    .quote-box p {
+      text-indent: 0;
+      margin: 0 0 2pt 0;
+    }
+
+    .refs {
+      font-size: 7.25pt;
+      line-height: 1.12;
+      text-align: left;
+    }
+
+    .refs p {
+      text-indent: -1.4em;
+      padding-left: 1.4em;
+      margin-bottom: 1.6pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper-header">
+    <div class="paper-title">Resource-Conscious Extreme News Summarisation on XSum: Extractive Baselines vs. Pretrained Flan-T5-Small</div>
+    <div class="paper-authors">AI-101 Machine Learning Assignment — Task C2: XSum News Summarisation</div>
+    <div class="paper-affiliation">Department of Artificial Intelligence &amp; Data Science &bull; Reproducible Study (Python 3.11 / PyTorch 2.15+CPU / Transformers 5.24)</div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="abstract-block">
+      <p><span class="lead-label">Abstract—</span>Extreme Summarisation (XSum) requires compressing full BBC news articles into a single concise, abstractive sentence. This study implements and executes a reproducible, resource-conscious evaluation pipeline on strided subsets of <code>EdinburghNLP/xsum</code> (1,500 train, 250 validation, 250 held-out test) on CPU-only 8 GB RAM hardware. Exploratory analysis verifies extreme abstractiveness: XSum reference summaries average 21.1 words (14.1&times; median compression) while introducing 36.1% novel unigrams and 82.9% novel bigrams absent from the source article. We compare two extractive baselines—Lead-1 and TF-IDF Salient-Sentence centroid selection—against zero-shot pretrained <code>google/flan-t5-small</code> (77.0M parameters, 512-token truncation, 2-beam decoding) across all 250 held-out test articles, and provide a guarded Colab GPU fine-tuning module (honestly skipped locally due to CPU-only constraints). Pretrained <code>flan-t5-small</code> improved ROUGE-1 from 17.02 (Lead-1) and 18.80 (TF-IDF) to <b>30.50</b>, ROUGE-2 from 1.93/3.15 to <b>9.44</b>, ROUGE-L from 12.39/13.22 to <b>23.42</b>, and ROUGE-Lsum to <b>23.46</b> while generating 62.9% novel bigrams. Qualitative audit highlights both strong paraphrasing and real failure modes including entity hallucination and noisy reference boilerplate.</p>
+      <p><span class="lead-label">Index Terms—</span>Abstractive summarisation, XSum, Flan-T5-Small, ROUGE, Lead-1 baseline, hallucination analysis.</p>
+    </div>
+
+    <h2>I. Introduction &amp; Problem Definition</h2>
+    <p>Automatic news summarisation aims to distill lengthy journalistic reports into concise, readable digests. While multi-sentence datasets such as CNN/DailyMail exhibit strong lead-sentence bias, the BBC-derived XSum benchmark [1] pairs full articles with single-sentence editorial standfirsts requiring genuine abstractive synthesis. Consequently, extractive heuristics struggle to capture XSum's paraphrased gist.</p>
+    <p>Given an article <code>document</code> as sole model input—strictly withholding the reference <code>summary</code> from inputs—we evaluate extractive and pretrained sequence-to-sequence models on the same 250 held-out test articles under realistic 8 GB RAM CPU limits, while supplying a Colab-ready GPU fine-tuning pipeline.</p>
+
+    <h2>II. Dataset, Preprocessing, and EDA</h2>
+    <p>Using the Hugging Face Datasets Server API for <code>EdinburghNLP/xsum</code> [1], deterministic strided subsets were sampled across full splits (<code>train</code>: 204,045; <code>validation</code>: 11,332; <code>test</code>: 11,334): <b>1,500 training</b> (stride 12,000), <b>250 validation</b> (stride 4,000), and <b>250 held-out test</b> (stride 4,000) articles. Auditing confirmed 0 missing, 0 empty, and 0 duplicate IDs or cross-split overlaps.</p>
+    <p>Training + validation EDA (<i>n</i> = 1,750) revealed mean article length of 385.7 words (median 296, 17.8 sentences) vs. single-sentence references averaging 21.1 words (median 21; 14.1&times; median compression; article–summary length correlation <i>r</i> = +0.172). Crucially, references exhibit <b>36.1% novel unigrams</b> and <b>82.9% novel bigrams</b> (Fig. 1). Whitespace normalization preserved case and punctuation. Tokenization with <code>flan-t5-small</code> showed a mean of 556.9 source tokens (95th percentile = 1,418), truncating <b>40.7%</b> of training articles at the 512-token encoder limit.</p>
+
+    <div class="fig-wrap">
+      <img src="figures/04_abstractiveness_novel_ngrams.png" alt="XSum Abstractiveness" />
+      <div class="fig-caption"><b>Fig. 1.</b> Reference novel <i>n</i>-gram distributions on Train + Validation (<i>n</i> = 1,750): 36.1% unigrams and 82.9% bigrams do not appear in source articles.</div>
+    </div>
+
+    <h2>III. Methodology, Models &amp; Fine-Tuning Status</h2>
+    <p>Three models were executed on identical whitespace-normalized test articles (<i>n</i> = 250) in Python 3.11.9 (<code>torch</code> 2.15.0+cpu, <code>transformers</code> 5.24.1 [2], <code>rouge-score</code> 0.1.2, <code>RANDOM_STATE = 42</code>): (1) <b>Lead-1 Extractive Baseline</b> selecting the opening sentence (0.05 s); (2) <b>TF-IDF Salient-Sentence</b> selecting the single sentence maximizing cosine similarity to the article's TF-IDF centroid (1.89 s); and (3) <b>Pretrained <code>google/flan-t5-small</code></b> [3], [4] (77.0M parameters, prompt prefix <code>"Summarize the following news article in one sentence:\n\n"</code>, <code>max_length=512</code>, <code>max_new_tokens=48</code>, <code>num_beams=2</code>, <code>no_repeat_ngram_size=3</code>; 385.23 s CPU inference).</p>
+    <p><b>Fine-Tuning Status:</b> A mixed-precision (<code>fp16</code>) Colab GPU fine-tuning block (3 epochs, AdamW <code>lr=3e-4</code>, effective batch 16) is implemented in the notebook guarded by <code>torch.cuda.is_available()</code>. Because local hardware has no CUDA GPU and 8 GB RAM, fine-tuning was honestly skipped; no fine-tuned weights or scores are claimed.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table I. Held-Out XSum Test Set ROUGE F1 Comparison (n = 250)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Model (Executed on CPU)</th>
+            <th>R-1 &plusmn; SD</th>
+            <th>R-2 &plusmn; SD</th>
+            <th>R-L &plusmn; SD</th>
+            <th>R-Lsum</th>
+            <th>Words</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Lead-1 Extractive Baseline</td><td>17.02 &plusmn; 8.79</td><td>1.93 &plusmn; 3.45</td><td>12.39 &plusmn; 6.45</td><td>12.39</td><td>21.7</td></tr>
+          <tr><td>TF-IDF Salient-Sentence</td><td>18.80 &plusmn; 10.15</td><td>3.15 &plusmn; 4.86</td><td>13.22 &plusmn; 7.12</td><td>13.22</td><td>28.5</td></tr>
+          <tr class="highlight"><td>Flan-T5-Small (Pretrained)</td><td>30.50 &plusmn; 13.39</td><td>9.44 &plusmn; 9.71</td><td>23.42 &plusmn; 11.23</td><td>23.46</td><td>17.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="figures/05_rouge_model_comparison.png" alt="ROUGE Model Comparison" />
+      <div class="fig-caption"><b>Fig. 2.</b> Held-out test ROUGE-1, ROUGE-2, ROUGE-L, and ROUGE-Lsum F1 (%) comparing Lead-1, TF-IDF Salient-Sentence, and Pretrained Flan-T5-Small (<i>n</i> = 250).</div>
+    </div>
+
+    <h2>IV. Results and Qualitative Analysis</h2>
+    <p>Table I and Fig. 2 show that zero-shot <code>google/flan-t5-small</code> substantially outperforms both extractive baselines across every ROUGE metric: +13.48 ROUGE-1 over Lead-1 (+11.70 over TF-IDF), <b>4.9&times; higher ROUGE-2</b> (9.44 vs. 1.93), and +11.07 ROUGE-Lsum (23.46 vs. 12.39). Whereas extractive baselines have 0.0% novel bigrams by definition, Flan-T5-Small generated <b>62.9% novel bigrams</b> at a concise 17.2-word average (close to the 21.1-word target).</p>
+    <p>Qualitative case inspection illustrates both abstractive capability and ROUGE limitations:</p>
+
+    <div class="fig-wrap">
+      <img src="figures/07_summary_length_and_novelty_eval.png" alt="Summary Length and Novel Bigram Rate" />
+      <div class="fig-caption"><b>Fig. 3.</b> Held-out test mean summary word length (left) and novel bigram rate (right) comparing Lead-1, TF-IDF Salient-Sentence, and Flan-T5-Small against XSum references (<i>n</i> = 250).</div>
+    </div>
+
+    <div class="quote-box">
+      <p><b>Strong Abstractive Match (<code>id=34227252</code>, R-1 = 68.8, R-L = 62.5):</b><br/>
+      <i>Ref:</i> "A man has appeared in court after firearms, ammunition and cash were seized by police in Edinburgh."<br/>
+      <i>Flan-T5:</i> "A man has appeared in court charged with possession of firearms and ammunition in Edinburgh."</p>
+      <p><b>Entity Hallucination Despite High ROUGE (<code>id=36957139</code>, R-1 = 71.4):</b><br/>
+      <i>Ref:</i> "Rotherham United have signed former Nottingham Forest centre-back Kelvin Wilson on a one-year contract."<br/>
+      <i>Flan-T5:</i> "Nottingham Forest have signed striker Joe Wilson on a one-year contract."</p>
+      <p><b>Noisy Reference Artifact (<code>id=39192648</code>, R-1 = 0.0):</b><br/>
+      <i>Ref:</i> "All images copyrighted." | <i>Flan-T5:</i> "A couple have been married on a skiing trip in the Highlands."</p>
+    </div>
+
+    <h2>V. Discussion, Limitations, and Conclusion</h2>
+    <p><b>Discussion &amp; Limitations:</b> (1) <b>Compute Constraint:</b> Local CPU-only execution limited evaluation to pretrained zero-shot inference across 250 test articles (385.2 s) without XSum fine-tuning; (2) <b>512-Token Truncation:</b> 40.7% of training articles exceed 512 tokens, discarding late-article context; and (3) <b>Metric Blind Spots:</b> ROUGE [5] rewards lexical overlap even when entities are swapped (<code>id=36957139</code>) and penalizes valid summaries against corrupted XSum references (<code>id=39192648</code>).</p>
+    <p><b>Conclusion:</b> On 250 held-out XSum articles, pretrained <code>google/flan-t5-small</code> achieved <b>30.50 ROUGE-1</b>, <b>9.44 ROUGE-2</b>, and <b>23.46 ROUGE-Lsum</b>, outperforming Lead-1 (17.02/1.93/12.39) and TF-IDF Salient-Sentence (18.80/3.15/13.22) while remaining executable on an 8 GB RAM laptop with a Colab-ready GPU fine-tuning path.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <p>[1] S. Narayan, S. B. Cohen, and M. Lapata, "Don't give me the details, just the summary! Topic-aware convolutional neural networks for extreme summarization," in <i>Proc. EMNLP</i>, 2018, pp. 1797–1807.</p>
+      <p>[2] T. Wolf <i>et al.</i>, "Transformers: State-of-the-art natural language processing," in <i>Proc. EMNLP (System Demonstrations)</i>, 2020, pp. 38–45.</p>
+      <p>[3] C. Raffel <i>et al.</i>, "Exploring the limits of transfer learning with a unified text-to-text transformer," <i>J. Mach. Learn. Res.</i>, vol. 21, no. 140, pp. 1–67, 2020.</p>
+      <p>[4] H. W. Chung <i>et al.</i>, "Scaling instruction-finetuned language models," <i>J. Mach. Learn. Res.</i>, vol. 25, no. 70, pp. 1–53, 2024.</p>
+      <p>[5] C.-Y. Lin, "ROUGE: A package for automatic evaluation of summaries," in <i>Proc. ACL Workshop Text Summarization Branches Out</i>, 2004, pp. 74–81.</p>
+    </div>
+
+  </div>
+</body>
+</html>
