@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>B3: Clothing Review Rating Prediction via Sparse TF-IDF and Classical NLP Pipelines</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.43in 0.43in 0.43in 0.43in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 8.5pt;
+      line-height: 1.15;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .paper-header {
+      text-align: center;
+      margin-bottom: 6pt;
+    }
+
+    .paper-title {
+      font-size: 14.6pt;
+      font-weight: bold;
+      line-height: 1.12;
+      margin: 0 0 3pt 0;
+      color: #000000;
+    }
+
+    .paper-authors {
+      font-size: 9.2pt;
+      margin: 0 0 2pt 0;
+    }
+
+    .paper-affiliation {
+      font-size: 8.1pt;
+      font-style: italic;
+      color: #333333;
+      margin: 0;
+    }
+
+    .two-col {
+      column-count: 2;
+      column-gap: 0.19in;
+      column-fill: balance;
+    }
+
+    .abstract-block {
+      margin-bottom: 4pt;
+    }
+
+    .abstract-block p {
+      margin: 0 0 2.4pt 0;
+      font-size: 8.2pt;
+      line-height: 1.14;
+    }
+
+    .lead-label {
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 9.0pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 4.8pt 0 2.3pt 0;
+      letter-spacing: 0.3pt;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 3.1pt 0;
+      text-indent: 1em;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 7.5pt;
+    }
+
+    .table-wrap {
+      margin: 4.2pt 0 5.2pt 0;
+      break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 7.6pt;
+      text-align: center;
+      margin-bottom: 2.3pt;
+      line-height: 1.12;
+      text-transform: uppercase;
+    }
+
+    table.ieee {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.95pt;
+      line-height: 1.12;
+    }
+
+    table.ieee th,
+    table.ieee td {
+      padding: 1.8pt 1.9pt;
+      text-align: right;
+    }
+
+    table.ieee th:first-child,
+    table.ieee td:first-child {
+      text-align: left;
+    }
+
+    table.ieee thead tr {
+      border-top: 1.1pt solid #000000;
+      border-bottom: 0.7pt solid #000000;
+      font-weight: bold;
+    }
+
+    table.ieee tbody tr:last-child {
+      border-bottom: 1.1pt solid #000000;
+    }
+
+    table.ieee tr.highlight {
+      font-weight: bold;
+      background-color: #f3f6fa;
+    }
+
+    .fig-wrap {
+      margin: 3.8pt 0 4.2pt 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .fig-wrap img {
+      width: 98%;
+      height: auto;
+      display: block;
+      margin: 0 auto 2pt auto;
+    }
+
+    .fig-caption {
+      font-size: 7.4pt;
+      line-height: 1.11;
+      text-align: left;
+    }
+
+    .refs {
+      font-size: 7.3pt;
+      line-height: 1.12;
+      text-align: left;
+    }
+
+    .refs p {
+      text-indent: -1.4em;
+      padding-left: 1.4em;
+      margin-bottom: 1.7pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper-header">
+    <div class="paper-title">Leakage-Free 5-Class Clothing Review Rating Prediction Using Sparse TF-IDF and Balanced Linear Classifiers</div>
+    <div class="paper-authors">AI-101 Machine Learning Assignment — Task B3: Clothing Review Rating Prediction</div>
+    <div class="paper-affiliation">Department of Artificial Intelligence &amp; Data Science &bull; Reproducible Research Study (Python 3.11 / Scikit-Learn 1.9.1)</div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="abstract-block">
+      <p><span class="lead-label">Abstract—</span>Predicting discrete 1–5 star ratings solely from e-commerce review text is challenging due to severe class skew and subtle boundary overlap across adjacent ratings. This work implements a strictly leakage-free NLP classification pipeline on the Women's E-Commerce Clothing Reviews dataset (23,486 raw rows; <i>n</i> = 22,634 after removing 845 missing-text rows and 7 duplicate review strings), excluding target-coupled metadata such as <code>Recommended IND</code>. Using an 80/20 stratified split (18,107 train, 4,527 test) and 5-fold stratified cross-validation prioritizing Macro F1, we compare a majority baseline against Multinomial Naive Bayes, Complement Naive Bayes, Logistic Regression, Linear SVM, and Random Forest over sparse unigram–bigram TF-IDF matrices (18.47 MB RAM). Retaining negation words (<code>stop_words=None</code>) and applying <code>class_weight="balanced"</code> raised Logistic Regression 5-fold CV Macro F1 from 0.4088 (unbalanced) and 0.4312 (English stop-words) to 0.4605, reaching <b>0.4656</b> after tuning (<i>C</i> = 2.5, 35,000 features). On the held-out test set, tuned Logistic Regression achieved <b>0.4653 Macro F1</b>, <b>61.52% Accuracy</b>, <b>0.6245 Weighted F1</b>, and <b>92.82% within-&plusmn;1-star agreement</b>.</p>
+      <p><span class="lead-label">Index Terms—</span>Sentiment rating prediction, TF-IDF, Logistic Regression, Linear SVM, class imbalance, Macro F1.</p>
+    </div>
+
+    <h2>I. Introduction &amp; Problem Definition</h2>
+    <p>Customer clothing reviews express rich, multi-faceted feedback covering garment fit, fabric feel, sizing accuracy, and construction quality. Mapping raw text to exact 5-class star ratings (1–5) provides an informative benchmark for classical NLP pipelines under realistic noise and ordinal ambiguity. Because 5-star reviews dominate e-commerce feedback (15.27:1 imbalance against 1-star reviews), unweighted classifiers maximize accuracy by collapsing onto majority ratings. We therefore formulate a pure text-to-rating task—strictly excluding post-hoc recommendation indicators (<code>Recommended IND</code>)—and prioritize <b>Macro F1-score</b> alongside Weighted F1, Accuracy, and &plusmn;1-star tolerance.</p>
+
+    <h2>II. Dataset and Preprocessing</h2>
+    <p>The dataset (23,486 rows, 11 columns) was retrieved from a public CSV mirror of the Women's E-Commerce Clothing Reviews dataset [1]. Auditing verified integer targets <code>Rating</code> &isin; {1..5}, 845 rows missing <code>Review Text</code> (3.60%; primarily 5-star: 591 and 4-star: 169), and 7 duplicate non-empty review strings repeated across product IDs. Dropping missing-text and duplicate-text records prior to splitting yielded <b><i>n</i> = 22,634</b> unique reviews: Rating 1 (821; 3.63%), Rating 2 (1,548; 6.84%), Rating 3 (2,823; 12.47%), Rating 4 (4,908; 21.68%), and Rating 5 (12,534; 55.38%).</p>
+    <p>Text normalization lowercased strings, preserved intra-word apostrophes (<code>didn't</code>, <code>it's</code>), stripped punctuation noise, and collapsed whitespace. Crucially, standard English stop-words were <b>not</b> removed (<code>stop_words=None</code>) so negation and qualifier bigrams (<code>not flattering</code>, <code>not too</code>, <code>however the</code>) remained intact inside sparse sublinear TF-IDF unigrams and bigrams (<code>min_df=2</code>) [4].</p>
+
+    <h2>III. Exploratory Data Analysis</h2>
+    <p>Review length averages 308.7 &plusmn; 143.9 characters (median 301) and 60.2 &plusmn; 28.5 words (median 59), with a sharp spike at 500 characters (95th percentile = 500, max = 508) reflecting platform text-box truncation. Neutral/mixed reviews are longest (Rating 3 mean: 64.2 words; Rating 4: 63.3) as buyers balance praise with caveats, whereas 5-star praise is shortest (57.9 words). Corpus n-grams highlight apparel-specific polarity cues (<code>true size</code>, <code>but not</code>, <code>very flattering</code>, <code>did not</code>, <code>too short</code>).</p>
+
+    <h2>IV. Methodology, Models, and Tuning</h2>
+    <p>Clean reviews were split once via stratified 80/20 sampling (<code>RANDOM_STATE = 42</code>) into <b>18,107 training</b> and <b>4,527 test</b> samples. All TF-IDF vocabularies and IDF weights [4] were fit exclusively inside training folds using 5-fold <code>StratifiedKFold</code> (<code>shuffle=True</code>, <code>random_state=42</code>) in Python 3.11.9 (<code>scikit-learn</code> 1.9.1 [2], <code>N_JOBS = 1</code>). A training-set 25k-feature CSR matrix occupied just <b>18.47 MB</b> (0.355% density vs. 3,453.6 MB dense).</p>
+    <p>Six lightweight families were compared: (1) <b>Dummy</b> (<code>most_frequent</code>); (2) <b>Multinomial NB</b> (<code>GridSearchCV</code>, 6 configs; best: <code>alpha</code> = 0.1, <code>ngram_range</code> = (1, 2)); (3) <b>Complement NB</b> [3] (<code>alpha</code> = 0.5); (4) <b>Random Forest</b> (60 trees, <code>max_depth</code> = 25, <code>balanced_subsample</code> over 5k TF-IDF features to bound RAM/runtime); (5) <b>Logistic Regression</b> [5] (<code>GridSearchCV</code>, 6 configs, <code>class_weight="balanced"</code>; best: <i>C</i> = 2.5, 35,000 features); and (6) <b>Linear SVM</b> (<code>LinearSVC</code> [5], <code>GridSearchCV</code>, 6 configs, <code>class_weight="balanced"</code>; best: <i>C</i> = 0.15, 35,000 features).</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table I. 5-Fold Training CV &amp; Held-Out Test Results (n = 4,527)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>CV Macro F1</th>
+            <th>Test Acc.</th>
+            <th>Macro F1</th>
+            <th>Wtd. F1</th>
+            <th>&plusmn;1 Star</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>Logistic Reg. (Tuned)</td><td>0.4656 &plusmn; .008</td><td>0.6152</td><td>0.4653</td><td>0.6245</td><td>92.82%</td></tr>
+          <tr><td>Linear SVM (Tuned)</td><td>0.4580 &plusmn; .010</td><td>0.6380</td><td>0.4531</td><td>0.6266</td><td>92.84%</td></tr>
+          <tr><td>Complement NB</td><td>0.4151 &plusmn; .009</td><td>0.6335</td><td>0.3958</td><td>0.6122</td><td>92.07%</td></tr>
+          <tr><td>Random Forest (5k)</td><td>0.3758 &plusmn; .014</td><td>0.5931</td><td>0.3799</td><td>0.5720</td><td>88.34%</td></tr>
+          <tr><td>Multinomial NB (Tuned)</td><td>0.3766 &plusmn; .010</td><td>0.6349</td><td>0.3661</td><td>0.5964</td><td>91.72%</td></tr>
+          <tr><td>Dummy (Baseline)</td><td>0.1426 &plusmn; .000</td><td>0.5538</td><td>0.1426</td><td>0.3948</td><td>77.07%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table II. Training-Only Preprocessing Ablations (5-Fold CV)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Logistic Regression Variant</th>
+            <th>CV Acc.</th>
+            <th>CV Macro F1</th>
+            <th>CV Wtd. F1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>Balanced, No Stop-Words (25k)</td><td>0.6172</td><td>0.4605 &plusmn; .005</td><td>0.6269</td></tr>
+          <tr><td>Balanced, English Stop-Words (25k)</td><td>0.5929</td><td>0.4312 &plusmn; .003</td><td>0.6038</td></tr>
+          <tr><td>Unbalanced, No Stop-Words (25k)</td><td>0.6505</td><td>0.4088 &plusmn; .008</td><td>0.6171</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="figures/07_confusion_matrix_final.png" alt="Test Confusion Matrix" />
+      <div class="fig-caption"><b>Fig. 1.</b> Held-out test confusion matrix (counts left, row-normalized recall % right) for Tuned Logistic Regression (<i>n</i> = 4,527).</div>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="figures/09_top_tfidf_feature_interpretation.png" alt="Top TF-IDF Features per Rating" />
+      <div class="fig-caption"><b>Fig. 2.</b> Top 10 positive TF-IDF n-gram coefficients learned per star rating (1–5) by Tuned Logistic Regression.</div>
+    </div>
+
+    <h2>V. Results and Discussion</h2>
+    <p>Table II confirms both preprocessing hypotheses strictly on training CV: keeping negation/modifier tokens outperformed English stop-word filtering by +0.0293 Macro F1, while class-balanced weighting raised Macro F1 by +0.0517 over unweighted Logistic Regression. Across all six models (Table I), <b>Logistic Regression (Tuned)</b> achieved the best 5-fold CV Macro F1 (0.4656 &plusmn; 0.0081) and held-out test Macro F1 (<b>0.4653</b>; Macro Prec = 0.4646, Macro Rec = 0.4688, Accuracy = 0.6152, Weighted F1 = 0.6245). Linear SVM achieved slightly higher raw accuracy (0.6380) and Weighted F1 (0.6266) but lower minority-rating Macro F1 (0.4531). Depth-bounded Random Forest trailed at 0.3799 Macro F1, confirming sparse linear separators suit high-dimensional n-gram spaces.</p>
+    <p>Confusion analysis (Fig. 1) shows strong ordinal alignment: <b>92.82%</b> of predictions lie within &plusmn;1 star of truth. Rating 5 is classified reliably (F1 = 0.8019, Precision = 0.8401, Recall = 0.7671), whereas intermediate and negative ratings bleed into adjacent stars—37.5% of Rating 2 reviews map to Rating 3 (F1 = 0.3179), 34.1% of Rating 1 map to Rating 2 (F1 = 0.3613), and 31.6% of Rating 4 map to Rating 5 (F1 = 0.4350). Learned TF-IDF weights (Fig. 2) reveal crisp linguistic gradation from strong dissatisfaction (<code>cheap</code>, <code>terrible</code>, <code>unwearable</code>) and hedged caveats (<code>however</code>, <code>just ok</code>, <code>a little</code>, <code>my only</code>) to enthusiastic praise (<code>perfect</code>, <code>love</code>, <code>not too</code>).</p>
+
+    <div class="fig-wrap">
+      <img src="figures/06_cv_model_comparison.png" style="width: 96%;" alt="5-Fold CV Model Comparison" />
+      <div class="fig-caption"><b>Fig. 3.</b> 5-fold stratified training cross-validation comparison across all six models (Macro F1 with &plusmn;1 SD on left; Weighted F1 on right).</div>
+    </div>
+
+    <h2>VI. Limitations and Conclusion</h2>
+    <p><b>Limitations:</b> (1) Platform 500-character truncation clips long critical reviews; (2) multinomial cross-entropy ignores ordinal distance between stars; and (3) bag-of-n-grams representations miss long-range discourse structure across multi-sentence caveats. <b>Conclusion:</b> Using leakage-free TF-IDF pipelines with preserved negations and balanced class weights, tuned Logistic Regression achieved 0.4653 Macro F1 and 92.82% within-&plusmn;1-star agreement on 4,527 unseen reviews, outperforming Naive Bayes, Linear SVM, Random Forest, and the majority baseline.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <p>[1] Women's E-Commerce Clothing Reviews Dataset (CSV Mirror). [Online]. Available: https://github.com/AFAgarap/ecommerce-reviews-analysis</p>
+      <p>[2] F. Pedregosa <i>et al.</i>, "Scikit-learn: Machine learning in Python," <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825–2830, 2011.</p>
+      <p>[3] J. D. M. Rennie, L. Shih, J. Teevan, and D. R. Karger, "Tackling the poor assumptions of naive Bayes text classifiers," in <i>Proc. 20th Int. Conf. Mach. Learn. (ICML)</i>, 2003, pp. 616–623.</p>
+      <p>[4] G. Salton and C. Buckley, "Term-weighting approaches in automatic text retrieval," <i>Inf. Process. Manage.</i>, vol. 24, no. 5, pp. 513–523, 1988.</p>
+      <p>[5] R.-E. Fan <i>et al.</i>, "LIBLINEAR: A library for large linear classification," <i>J. Mach. Learn. Res.</i>, vol. 9, pp. 1871–1874, 2008.</p>
+    </div>
+
+  </div>
+</body>
+</html>
