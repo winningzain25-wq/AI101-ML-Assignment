@@ -13,6 +13,7 @@ The assistance included:
 ## Task-Specific Notes
 
 - **A1 — Breast Cancer Diagnosis (`A1_Breast_Cancer/`):** An AI coding assistant (Antigravity / Gemini) assisted in authoring the notebook structure, visualization scripts, dataset documentation, and IEEE-style report layout. All code was executed end-to-end in the local Python 3.11 `.venv` environment (`A1_Breast_Cancer_Diagnosis.ipynb`), and all reported metrics, confusion matrices, figures, and conclusions were verified directly from real experimental outputs.
+- **A2 — Concrete Compressive Strength Prediction (`A2_Concrete_Strength/`):** An AI coding assistant (Antigravity / Gemini) assisted in authoring the notebook workflow, stateless domain feature engineering pipeline, visualization scripts, dataset documentation (`data/README.md`), and two-page IEEE-style report (`report/A2_Concrete_Strength_Report.html` and `.pdf`). All code was executed end-to-end in the local Python 3.11 `.venv` environment (`Concrete_Compressive_Strength_Prediction.ipynb`), and all cross-validation scores, held-out test metrics, residual diagnostics, feature importances, figures, and conclusions were verified directly from real experimental outputs.
 
 ## Verification Policy
 
