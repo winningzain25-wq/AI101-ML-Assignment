@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A2: Concrete Compressive Strength Prediction Using Classical Machine Learning</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.44in 0.44in 0.44in 0.44in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 8.6pt;
+      line-height: 1.16;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .paper-header {
+      text-align: center;
+      margin-bottom: 7pt;
+    }
+
+    .paper-title {
+      font-size: 15.0pt;
+      font-weight: bold;
+      line-height: 1.13;
+      margin: 0 0 3.5pt 0;
+      color: #000000;
+    }
+
+    .paper-authors {
+      font-size: 9.4pt;
+      margin: 0 0 2pt 0;
+    }
+
+    .paper-affiliation {
+      font-size: 8.3pt;
+      font-style: italic;
+      color: #333333;
+      margin: 0;
+    }
+
+    .two-col {
+      column-count: 2;
+      column-gap: 0.20in;
+      column-fill: balance;
+    }
+
+    .abstract-block {
+      margin-bottom: 4.5pt;
+    }
+
+    .abstract-block p {
+      margin: 0 0 2.5pt 0;
+      font-size: 8.3pt;
+      line-height: 1.15;
+    }
+
+    .lead-label {
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 9.2pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 5.5pt 0 2.5pt 0;
+      letter-spacing: 0.3pt;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 3.5pt 0;
+      text-indent: 1em;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 7.7pt;
+    }
+
+    .table-wrap {
+      margin: 5pt 0 6pt 0;
+      break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 7.8pt;
+      text-align: center;
+      margin-bottom: 2.5pt;
+      line-height: 1.12;
+      text-transform: uppercase;
+    }
+
+    table.ieee {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.2pt;
+      line-height: 1.13;
+    }
+
+    table.ieee th,
+    table.ieee td {
+      padding: 2.0pt 2.2pt;
+      text-align: right;
+    }
+
+    table.ieee th:first-child,
+    table.ieee td:first-child {
+      text-align: left;
+    }
+
+    table.ieee thead tr {
+      border-top: 1.1pt solid #000000;
+      border-bottom: 0.7pt solid #000000;
+      font-weight: bold;
+    }
+
+    table.ieee tbody tr:last-child {
+      border-bottom: 1.1pt solid #000000;
+    }
+
+    table.ieee tr.highlight {
+      font-weight: bold;
+      background-color: #f3f6fa;
+    }
+
+    .fig-wrap {
+      margin: 4pt 0 5pt 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .fig-wrap img {
+      width: 98%;
+      height: auto;
+      display: block;
+      margin: 0 auto 2pt auto;
+    }
+
+    .fig-caption {
+      font-size: 7.5pt;
+      line-height: 1.12;
+      text-align: left;
+    }
+
+    .refs {
+      font-size: 7.4pt;
+      line-height: 1.13;
+      text-align: left;
+    }
+
+    .refs p {
+      text-indent: -1.4em;
+      padding-left: 1.4em;
+      margin-bottom: 1.8pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper-header">
+    <div class="paper-title">Leakage-Free Regression and Domain Feature Engineering for Concrete Compressive Strength Prediction</div>
+    <div class="paper-authors">AI-101 Machine Learning Assignment — Task A2: Concrete Compressive Strength Prediction</div>
+    <div class="paper-affiliation">Department of Artificial Intelligence &amp; Data Science &bull; Reproducible Research Study (Python 3.11 / Scikit-Learn 1.9.1)</div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="abstract-block">
+      <p><span class="lead-label">Abstract—</span>Accurate prediction of concrete compressive strength from mix proportions and curing age supports structural mix design and reduces destructive laboratory testing. This study builds a strictly leakage-free machine learning pipeline on the UCI Concrete Compressive Strength dataset (1,030 raw rows; <i>n</i> = 1,005 after exact deduplication). Using an 80/20 split (804 train, 201 held-out test) and training-only 5-fold cross-validation, we evaluate six stateless physics-informed features alongside five regression families: Linear Regression, Ridge-regularized Polynomial Regression, Random Forest, Gradient Boosting, and Multi-Layer Perceptron (MLP). Domain feature engineering reduced 5-fold cross-validation RMSE across all five model families—cutting Linear Regression RMSE by 33.8% (10.20 to 6.75 MPa). Following training-only hyperparameter tuning, Gradient Boosting achieved the lowest held-out test RMSE of 4.32 MPa, MAE of 2.75 MPa, and <i>R</i><sup>2</sup> of 0.9375, improving RMSE by 61.4% over the raw linear baseline (11.19 MPa, <i>R</i><sup>2</sup> = 0.5802) with 85.1% of test predictions within &plusmn;5.0 MPa.</p>
+      <p><span class="lead-label">Index Terms—</span>Concrete compressive strength, gradient boosting, feature engineering, cross-validation, regression, data leakage.</p>
+    </div>
+
+    <h2>I. Introduction</h2>
+    <p>Concrete compressive strength is a highly nonlinear function of binder chemistry, water-to-cement ratio, mineral admixtures, aggregate grading, and hydration time [1]. Classical empirical formulas often struggle when supplementary cementitious materials (SCMs) such as blast furnace slag and fly ash partially replace Portland cement alongside chemical superplasticizers. Machine learning offers a data-driven alternative capable of learning multi-ingredient interactions directly from laboratory test records.</p>
+    <p>However, predictive studies on tabular engineering datasets frequently risk train–test leakage via unremoved exact duplicates, out-of-fold scaling errors, or test-informed feature selection. This work implements an end-to-end, deterministic regression workflow for AI-101 Task A2, rigorously comparing linear, polynomial, tree-ensemble, and neural models with verified leakage-free preprocessing.</p>
+
+    <h2>II. Dataset</h2>
+    <p>The dataset was retrieved programmatically via <code>ucimlrepo</code> (ID 165) from the UCI Machine Learning Repository [1], [2]. The raw table comprises 1,030 specimens across eight numeric inputs—seven mixture masses in kg/m<sup>3</sup> (<code>Cement</code>, <code>Blast Furnace Slag</code>, <code>Fly Ash</code>, <code>Water</code>, <code>Superplasticizer</code>, <code>Coarse Aggregate</code>, <code>Fine Aggregate</code>) and curing <code>Age</code> (1–365 days)—and one continuous target, <code>Concrete compressive strength</code> (MPa).</p>
+    <p>Validation confirmed 0 missing and 0 infinite entries, alongside <b>25 exact duplicate records</b> (identical across all 9 columns). Removing those 25 exact duplicates prior to splitting yielded <i>n</i> = 1,005 unique observations, preventing identical records from straddling train and test sets. Within <i>n</i> = 1,005, target strength spans 2.33–82.60 MPa (mean 35.25 &plusmn; 16.28 MPa, median 33.80 MPa, skewness 0.40), while optional SCMs/admixtures are zero-inflated (<code>Fly Ash</code> 53.8% zeros, <code>Blast Furnace Slag</code> 46.8%, <code>Superplasticizer</code> 37.6%). Notably, 22 rows across 9 unique formulations exhibit distinct strength readings for identical mix inputs, establishing an irreducible laboratory noise floor.</p>
+
+    <h2>III. Methodology</h2>
+    <p>Deduplicated data were split once (80/20, <code>RANDOM_STATE = 42</code>) into <b>804 training</b> (<i>y</i> = 35.07 &plusmn; 16.02 MPa) and <b>201 test</b> samples (<i>y</i> = 35.98 &plusmn; 17.32 MPa). The test set remained strictly untouched during feature ablation, model selection, and tuning. All feature transformations and scaling were encapsulated inside <code>sklearn.pipeline.Pipeline</code> objects [3] evaluated via 5-fold cross-validation (<code>KFold</code>, <code>shuffle=True</code>, <code>random_state=42</code>). Scale-sensitive models (Linear, Polynomial Ridge, MLP) applied <code>StandardScaler</code> strictly within training folds, whereas tree ensembles operated on unscaled features.</p>
+
+    <h2>IV. Feature Engineering</h2>
+    <p>Exploratory analysis revealed strong nonlinearity in hydration time: <code>Age</code> exhibits a moderate linear Pearson correlation (<i>r</i> = +0.34) despite a strong monotonic Spearman correlation (&rho; = +0.61), as strength rises rapidly from days 1–28 and plateaus afterward (41.7% of mixes are tested at Day 28). Guided by concrete materials science, six stateless, leakage-free features were added via a <code>FunctionTransformer</code>: (1) <code>Water_Cement_Ratio</code> = <code>Water / Cement</code> (Abrams' law), (2) <code>Cement_Water_Ratio</code> = <code>Cement / Water</code>, (3) <code>Log_Age</code> = ln(1 + <code>Age</code>) (lifting linear correlation with strength to <i>r</i> = +0.56), (4) <code>Total_Binder</code> = <code>Cement + Slag + Fly Ash</code>, (5) <code>Water_Binder_Ratio</code> = <code>Water / Total_Binder</code>, and (6) <code>Coarse_Fine_Ratio</code> = <code>Coarse / Fine Aggregate</code>. Because <code>Cement</code> &ge; 102 and <code>Water</code> &ge; 121.8 kg/m<sup>3</sup>, all ratios are strictly finite.</p>
+
+    <h2>V. Experimental Setup</h2>
+    <p>Experiments executed deterministically in Python 3.11.9 (<code>scikit-learn</code> 1.9.1, <code>N_JOBS = 1</code>). Five models were evaluated: (1) <b>Linear Regression</b> (raw 8-feature baseline and 14-feature engineered variant), (2) <b>Polynomial Ridge</b> (<code>GridSearchCV</code> over degree &isin; {2, 3}, &alpha; &isin; {0.1..100}; best: degree = 3, &alpha; = 0.5), (3) <b>Random Forest</b> [5] (<code>RandomizedSearchCV</code>, 12 configs; best: 350 trees, max_depth = 20, max_features = 0.9, min_samples_split = 4, min_samples_leaf = 1), (4) <b>Gradient Boosting</b> [4] (<code>RandomizedSearchCV</code>, 14 configs; best: 250 estimators, lr = 0.1, max_depth = 4, subsample = 0.8, max_features = 0.85, min_samples_leaf = 2), and (5) <b>MLP Regressor</b> (<code>GridSearchCV</code>, 4 configs with early stopping; best: hidden_layer_sizes = (100, 50), &alpha; = 0.01).</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table I. 5-Fold Training CV Ablation: Raw (8) vs. Engineered (14)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Model (Default Untuned)</th>
+            <th>Raw RMSE</th>
+            <th>Eng. RMSE</th>
+            <th>&Delta; RMSE</th>
+            <th>Improv.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Gradient Boosting</td><td>4.946 MPa</td><td>4.672 MPa</td><td>&minus;0.274</td><td>5.5%</td></tr>
+          <tr><td>Random Forest</td><td>5.356 MPa</td><td>5.018 MPa</td><td>&minus;0.338</td><td>6.3%</td></tr>
+          <tr><td>MLP Regressor</td><td>5.843 MPa</td><td>5.403 MPa</td><td>&minus;0.440</td><td>7.5%</td></tr>
+          <tr><td>Polynomial Ridge (deg=2)</td><td>7.879 MPa</td><td>5.938 MPa</td><td>&minus;1.941</td><td>24.6%</td></tr>
+          <tr><td>Linear Regression</td><td>10.202 MPa</td><td>6.749 MPa</td><td>&minus;3.453</td><td>33.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>VI. Results</h2>
+    <p>As shown in Table I, adding the six engineered features reduced 5-fold training CV RMSE across every model family, validating the physical relevance of water-to-binder ratios and log-curing kinetics without touching the test set. Following hyperparameter tuning on the 14-feature pipeline (Table II), <b>Gradient Boosting (Tuned)</b> achieved the best 5-fold CV score (4.303 &plusmn; 0.278 MPa RMSE, <i>R</i><sup>2</sup> = 0.9272) and generalized cleanly to the untouched test set with <b>Test RMSE = 4.318 MPa</b>, <b>Test MAE = 2.745 MPa</b>, and <b>Test <i>R</i><sup>2</sup> = 0.9375</b>—cutting error by 61.4% relative to the raw linear baseline (11.191 MPa RMSE, <i>R</i><sup>2</sup> = 0.5802).</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table II. 5-Fold Training CV and Held-Out Test Performance (n = 201)</div>
+      <table class="ieee">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>CV RMSE &plusmn; SD</th>
+            <th>CV <i>R</i><sup>2</sup></th>
+            <th>Test RMSE</th>
+            <th>Test MAE</th>
+            <th>Test <i>R</i><sup>2</sup></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>Gradient Boosting (Tuned)</td><td>4.303 &plusmn; .278</td><td>0.9272</td><td>4.318</td><td>2.745</td><td>0.9375</td></tr>
+          <tr><td>Random Forest (Tuned)</td><td>5.004 &plusmn; .151</td><td>0.9014</td><td>5.000</td><td>3.580</td><td>0.9162</td></tr>
+          <tr><td>MLP Regressor (Tuned)</td><td>5.303 &plusmn; .295</td><td>0.8879</td><td>5.299</td><td>3.753</td><td>0.9059</td></tr>
+          <tr><td>Polynomial Ridge (Tuned)</td><td>5.211 &plusmn; .504</td><td>0.8921</td><td>5.369</td><td>3.711</td><td>0.9034</td></tr>
+          <tr><td>Linear Reg. (Engineered)</td><td>6.749 &plusmn; .147</td><td>0.8203</td><td>7.330</td><td>5.682</td><td>0.8199</td></tr>
+          <tr><td>Linear Reg. (Raw Baseline)</td><td>10.202 &plusmn; .153</td><td>0.5895</td><td>11.191</td><td>8.895</td><td>0.5802</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="../figures/07_predicted_vs_actual.png" alt="Predicted vs Actual Compressive Strength" />
+      <div class="fig-caption"><b>Fig. 1.</b> Held-out test Predicted vs. Actual compressive strength (<i>n</i> = 201) comparing the Raw Linear Baseline (left, <i>R</i><sup>2</sup> = 0.5802) with Tuned Gradient Boosting (right, <i>R</i><sup>2</sup> = 0.9375).</div>
+    </div>
+
+    <div class="fig-wrap">
+      <img src="../figures/09_feature_importance_interpretation.png" alt="Feature Importance and Permutation Importance" />
+      <div class="fig-caption"><b>Fig. 2.</b> Split-based impurity importance across 14 engineered features (left) and held-out test permutation importance across 8 raw inputs (right) for Tuned Gradient Boosting.</div>
+    </div>
+
+    <h2>VII. Discussion</h2>
+    <p>Fig. 1 demonstrates why additive linear modeling fails on raw concrete proportions: curved hydration kinetics and multi-binder interactions produce systematic scatter (Test RMSE = 11.19 MPa), whereas Tuned Gradient Boosting tightly tracks the identity line across 2–83 MPa. Test residuals exhibit near-zero center (mean = +0.70 MPa, SD = 4.27 MPa), with <b>85.1%</b> of predictions within &plusmn;5.0 MPa and <b>96.0%</b> within &plusmn;10.0 MPa. Positive residual skewness (1.80) stems from a handful of underpredicted high-strength mixes (largest error: actual 81.75 vs. predicted 58.19 MPa, residual +23.56 MPa) where rare low-water, high-binder formulations reside near training distribution boundaries.</p>
+    <p>Interpretability analysis (Fig. 2) aligns directly with cement chemistry: <code>Water_Binder_Ratio</code> (0.275), <code>Log_Age</code> (0.182), <code>Age</code> (0.182), and <code>Total_Binder</code> (0.133) dominate internal tree splits, while test-set permutation importance confirms <code>Cement</code> (+12.79 MPa RMSE), <code>Age</code> (+11.03 MPa), <code>Blast Furnace Slag</code> (+6.44 MPa), <code>Water</code> (+3.92 MPa), and <code>Fly Ash</code> (+2.70 MPa) as the key predictive drivers.</p>
+
+    <h2>VIII. Limitations</h2>
+    <p>Key constraints include: (1) <b>Unrecorded Physical Variables:</b> cement fineness/clinker grade, aggregate mineralogy, curing temperature/humidity, and specimen compaction are absent from the UCI schema; (2) <b>Aleatoric Testing Noise:</b> 22 rows across 9 identical mix+age formulations show differing strength measurements; (3) <b>Age Skew:</b> sparse testing at Day 1 (2 samples) and Day 120 (3 samples) vs. Day 28 (41.7%); and (4) <b>Dataset Scope:</b> results reflect Yeh's laboratory dataset [1] and require recalibration for ultra-high-performance mixes (&gt;90 MPa).</p>
+
+    <h2>IX. Conclusion</h2>
+    <p>A reproducible, leakage-free workflow was established for concrete compressive strength prediction (<i>n</i> = 1,005 deduplicated records). Six physically motivated features improved 5-fold CV accuracy across all five regression families, and tuned Gradient Boosting achieved 4.32 MPa Test RMSE, 2.75 MPa MAE, and 0.9375 <i>R</i><sup>2</sup>—delivering strong calibration and physically coherent feature attributions.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <p>[1] I.-C. Yeh, "Modeling of strength of high-performance concrete using artificial neural networks," <i>Cem. Concr. Res.</i>, vol. 28, no. 12, pp. 1797–1808, 1998, doi: 10.1016/S0008-8846(98)00165-3.</p>
+      <p>[2] I.-C. Yeh, "Concrete Compressive Strength," UCI Machine Learning Repository, ID 165. [Online]. Available: https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength</p>
+      <p>[3] F. Pedregosa <i>et al.</i>, "Scikit-learn: Machine learning in Python," <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825–2830, 2011.</p>
+      <p>[4] J. H. Friedman, "Greedy function approximation: A gradient boosting machine," <i>Ann. Statist.</i>, vol. 29, no. 5, pp. 1189–1232, 2001.</p>
+      <p>[5] L. Breiman, "Random forests," <i>Mach. Learn.</i>, vol. 45, no. 1, pp. 5–32, 2001.</p>
+    </div>
+
+  </div>
+</body>
+</html>
