@@ -1,0 +1,51 @@
+% IEEE-style two-column report TEMPLATE for B1.
+% Numbers/tables come from the executed notebook: \input{../results/full/report_vars.tex} and ../results/full/*.tex.
+% Anything shown in red as [WRITE: ...] must be written by you from the executed results. Nothing here is a result.
+\IfFileExists{IEEEtran.cls}{\documentclass[10pt,conference]{IEEEtran}}{\documentclass[10pt,twocolumn]{article}\usepackage[margin=0.65in]{geometry}}
+\usepackage{graphicx,booktabs,amsmath,xcolor,url}
+\providecommand{\IEEEauthorblockN}[1]{#1}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[WRITE: #1]}}}
+\newcommand{\pending}{\textcolor{red}{\textbf{[RESULTS PENDING --- run the notebook, copy ../results/full/ here]}}}
+\newcommand{\FinalModel}{\textcolor{red}{[?]}}
+\newcommand{\FinalThr}{\textcolor{red}{[?]}}
+\newcommand{\FraudRate}{\textcolor{red}{[?]}}
+\newcommand{\NClean}{\textcolor{red}{[?]}}
+\newcommand{\NDup}{\textcolor{red}{[?]}}
+\newcommand{\NFraud}{\textcolor{red}{[?]}}
+\newcommand{\NRaw}{\textcolor{red}{[?]}}
+\newcommand{\NTest}{\textcolor{red}{[?]}}
+\newcommand{\NTrain}{\textcolor{red}{[?]}}
+\newcommand{\NVal}{\textcolor{red}{[?]}}
+\newcommand{\RunTag}{\textcolor{red}{[?]}}
+\IfFileExists{../results/full/report_vars.tex}{\input{../results/full/report_vars.tex}}{}
+\newcommand{\maybeinput}[1]{\IfFileExists{#1}{\input{#1}}{\pending}}
+\newcommand{\maybefig}[3]{\IfFileExists{#1}{\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{#1}\caption{#2}\label{#3}\end{figure}}{\pending}}
+\begin{document}
+\title{Fraudulent Job Postings Detection with Structured and Text Features}
+\author{\IEEEauthorblockN{Your Name (Roll No.)}\\ Department of Intelligent Systems, The University of Lahore\\ AI-101 Introduction to AI, Fall 2026}
+\maketitle
+\begin{abstract}
+\todo{2--3 sentences: task, models, best fraud-class F1/PR-AUC, main ablation finding --- numbers from Table~\ref{tab:b1abl}.}
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+\todo{Why job-scam detection matters; binary classification with a rare positive class.}
+\section{Dataset}
+EMSCAD (Kaggle \texttt{shivamb/real-or-fake-fake-jobposting-prediction}): \NRaw{} postings, \NClean{} after removing duplicates (\NDup{} removed); \NFraud{} fraudulent (\FraudRate{}). Stratified split: \NTrain{} / \NVal{} / \NTest{} (train/val/test).
+\section{Methodology}
+Structured features (categoricals, binary flags, log-lengths) and TF-IDF (word 1--2-grams, 20{,}000 features) fitted on train only; Logistic Regression, Linear SVM, Random Forest with class weights; threshold chosen on validation (max fraud F1); final model \FinalModel{}, threshold \FinalThr{}. \todo{one sentence on leakage prevention.}
+\section{Results}
+\maybeinput{../results/full/b1_ablation_table.tex}
+\maybefig{../figures/full/b1_pr_roc_curves.png}{Precision--recall and ROC curves (test).}{fig:pr}
+\section{Analysis}
+\todo{Why accuracy misleads; which model is best and why; does text help; do structured features add information; ablation with confidence intervals; precision--recall trade-off; FP/FN examples; informative n-grams; limitations. Use the generated sentences in ../results/full/b1\_summary.json (analysis\_sentences).}
+\section{Conclusion}
+\todo{3--4 sentences.}
+
+\section*{AI Usage Disclosure}
+\todo{state exactly how AI tools (e.g., Claude) were used --- code scaffolding, debugging, drafting --- and what you verified yourself.}
+\begin{thebibliography}{9}
+\bibitem{emscad} S.~Vidros et al., ``Automatic detection of online recruitment frauds,'' \emph{Future Internet}, 2017.
+\bibitem{sk} F.~Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, 2011.
+\end{thebibliography}
+\end{document}

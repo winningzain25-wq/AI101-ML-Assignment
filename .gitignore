@@ -14,6 +14,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+kaggle.json
 
 # Large datasets
 *.csv
@@ -21,16 +22,22 @@ __pycache__/
 *.zip
 *.jsonl
 
-# Large model files
+# Large model files & cached arrays
 *.pt
 *.pth
 *.ckpt
 *.h5
 *.joblib
 *.pkl
+*.npy
+*.partial.npy
+checkpoints/*/
+!checkpoints/.gitkeep
 
-# Temporary files
+# Temporary & LaTeX build files
 *.log
+*.aux
+*.out
 temp/
 tmp/
 
