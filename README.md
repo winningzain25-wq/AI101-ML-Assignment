@@ -1,32 +1,25 @@
 # AI-101 Machine Learning Assignment
 
-This repository contains the implementation of nine machine learning tasks
-for the AI-101 Machine Learning course.
+This repository contains the implementation of three machine learning tasks (one from each modality pool) for the AI-101 Machine Learning course.
 
-## Pools
+## Selected Tasks by Pool
 
 ### Pool A - Classical Machine Learning
-- A1 Breast Cancer Diagnosis
-- A2 Concrete Compressive Strength
-- A3 Dry Bean Classification
+- **A1 — Breast Cancer Diagnosis** (`A1_Breast_Cancer/`): Notebook (`A1_Breast_Cancer_Diagnosis.ipynb`), dataset guide (`data/README.md`), figures (`figures/`), and IEEE-style report (`report/A1_Breast_Cancer_Report.html` & `.pdf`).
 
 ### Pool B - NLP and Text Machine Learning
-- B1 Fake Job Postings
-- B2 Wine Review Score Prediction
-- B3 Clothing Review Rating Prediction
+- **B3 — Clothing Review Rating Prediction** (`B3_Clothing_Reviews/`): Notebook (`Clothing_Review_Rating_Prediction.ipynb`), dataset guide (`data/README.md`), figures (`figures/`), and IEEE-style report (`B3_Clothing_Review_Report.html` & `.pdf`).
 
 ### Pool C - Deep Learning and Generative AI
-- C1 English to Urdu Translation
-- C2 XSum News Summarisation
-- C3 Flickr8k Image Captioning
+- **C2 — XSum News Summarisation** (`C2_News_Summarisation/`): Notebook (`XSum_News_Summarisation.ipynb`), dataset guide (`data/README.md`), figures (`figures/`), and IEEE-style report (`C2_XSum_Summarisation_Report.html` & `.pdf`).
 
 ## Environment
 
-Python 3.11
+Python 3.11 (`.venv`)
 
 ## Structure
 
-Each task contains its notebook, data instructions, figures and report.
+Each task folder contains its executed Jupyter notebook, dataset acquisition instructions, generated figures, and two-page academic report.
 
 ## Reproducibility
 
